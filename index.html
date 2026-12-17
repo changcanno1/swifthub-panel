@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SwiftHub Cloud V22.27 · Bảng Điều Khiển Tự Động Hóa</title>
+  <title>SwiftHub Cloud V22.28 · Bảng Điều Khiển Tự Động Hóa</title>
   <style>
     :root {
       --bg: #050506;
@@ -32,8 +32,8 @@
         radial-gradient(560px 380px at 90% 110%, rgba(48, 209, 88, 0.08), transparent 65%),
         var(--bg);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 15px;
+      line-height: 1.5;
       letter-spacing: -0.012em;
       color: var(--text);
       padding: 16px;
@@ -80,7 +80,7 @@
       box-shadow: 0 4px 16px rgba(200, 245, 0, 0.28);
     }
     .title {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -116,26 +116,27 @@
       font-weight: 600;
     }
     .notice {
-      padding: 10px 12px;
+      padding: 11px 13px;
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-soft);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 12px;
-      font-size: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
       margin-bottom: 12px;
     }
     .notice b { color: var(--text); }
     .btn {
       width: 100%;
-      padding: 12px 14px;
-      margin: 5px 0;
+      padding: 13px 16px;
+      margin: 6px 0;
       border: 1px solid transparent;
       border-radius: 12px;
       color: var(--text);
       font-family: inherit;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14.5px;
       letter-spacing: -0.01em;
       cursor: pointer;
       transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
@@ -143,7 +144,16 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+      text-align: center;
     }
+    .btn.btn-stack {
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1.3;
+      padding: 12px 16px;
+    }
+    .btn-main { font-size: 14.5px; font-weight: 800; }
+    .btn-sub { font-size: 12.5px; font-weight: 600; opacity: 0.92; }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn:active:not(:disabled) { transform: scale(0.985); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -190,25 +200,26 @@
     }
     .box {
       border: 1px solid var(--border);
-      padding: 12px;
+      padding: 13px;
       border-radius: 14px;
-      font-size: 12px;
+      font-size: 13.5px;
       background: var(--surface-2);
       margin-bottom: 10px;
     }
     .box-label {
       display: block;
       font-weight: 700;
+      font-size: 13.5px;
       color: var(--text-soft);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
     select, input[type="text"], input[type="password"] {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14.5px;
       margin-top: 6px;
       background: #0D0E10;
       color: var(--text);
@@ -221,20 +232,20 @@
     .seller-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 8px;
       margin-top: 10px;
     }
     .seller-grid label {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 9px;
+      gap: 8px;
+      padding: 9px 10px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 13.5px;
       color: var(--text-soft);
       transition: border-color 0.15s, background 0.15s, color 0.15s;
     }
@@ -250,36 +261,37 @@
       cursor: pointer;
     }
     .hint-text {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.4;
+      margin-top: 10px;
+      line-height: 1.45;
     }
     .status-box {
       margin-top: 12px;
-      padding: 12px;
+      padding: 13px;
       background: #0B0C0E;
       border: 1px solid var(--border);
       border-radius: 14px;
-      font-size: 12px;
+      font-size: 13.5px;
       color: var(--text-soft);
     }
     .status-headline {
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .log-list {
       margin-top: 8px;
-      max-height: 145px;
+      max-height: 155px;
       overflow-y: auto;
       background: #050506;
       border: 1px solid rgba(255, 255, 255, 0.07);
       color: #D1D1D6;
-      padding: 9px 10px;
+      padding: 10px 11px;
       border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.5;
       white-space: pre-wrap;
     }
@@ -293,7 +305,7 @@
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 12.5px;
       color: var(--muted);
     }
     .link-btn {
@@ -303,7 +315,7 @@
       cursor: pointer;
       padding: 0;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
     }
     .link-btn:hover { text-decoration: underline; }
@@ -318,19 +330,19 @@
         <span class="title">SwiftHub <b>Cloud</b></span>
       </div>
       <div class="header-badges">
-        <span class="version-pill">V22.27</span>
+        <span class="version-pill">V22.28</span>
         <span class="badge">🔒 Nội bộ</span>
       </div>
     </div>
-    <p style="font-size:13px;color:var(--text-soft);margin:4px 0 12px;">
+    <p style="font-size:14.5px;color:var(--text-soft);margin:4px 0 12px;">
       Nhập mã PIN nội bộ để mở Bảng Điều Khiển SwiftHub WMS (chạy tự động 100% trên đám mây, không cần mở máy):
     </p>
     <input type="password" id="pin-input" placeholder="Nhập mã PIN..." autocomplete="off" />
-    <label style="display:flex;align-items:center;gap:7px;margin:11px 0 12px;font-size:12px;color:var(--muted);cursor:pointer;">
+    <label style="display:flex;align-items:center;gap:8px;margin:12px 0 14px;font-size:13.5px;color:var(--muted);cursor:pointer;">
       <input type="checkbox" id="pin-remember" checked /> Ghi nhớ mã PIN trên thiết bị này
     </label>
     <button id="pin-submit" class="btn lime">MỞ BẢNG ĐIỀU KHIỂN</button>
-    <div id="pin-error" style="color:var(--red);font-size:12px;margin-top:8px;display:none;"></div>
+    <div id="pin-error" style="color:var(--red);font-size:13px;margin-top:8px;display:none;"></div>
   </div>
 
   <!-- BẢNG ĐIỀU KHIỂN CHÍNH -->
@@ -341,7 +353,7 @@
         <span class="title">SwiftHub <b>Cloud</b></span>
       </div>
       <div class="header-badges">
-        <span class="version-pill">V22.27</span>
+        <span class="version-pill">V22.28</span>
         <span id="cloud-badge" class="badge">☁️ GitHub</span>
       </div>
     </div>
@@ -397,7 +409,7 @@
   </div>
 
   <script>
-    const ENCRYPTED_TOKEN = {"salt":"2fZLUuUuNJIRC4N7jlAabw==","iv":"uamyngk70hQPzMsS","data":"6W3zgic8ZQGxxyBJ2O7T8EgE0qAVfSW5y7L+Imt6atQ22vdrOApHZzEVfQUxaMxFjXn6RLAqPb0="};
+    const ENCRYPTED_TOKEN = {"salt":"dCaNBCFh3cejKSfR6gZr6A==","iv":"/N3BMx2uKNRo/NmY","data":"5vtJUDnQ+iniwDsFD8Bp2q1zK4H7Yxii8+vDj6sLJSTHrmPvq4kpWdVBArjsF1MhNYVIgWRc/uU="};
     const OWNER = "changcanno1";
     const REPO = "swifthub-wms-automation";
     const STORAGE_KEY = "swifthub_cloud_pin_v1";
@@ -468,12 +480,45 @@
     function renderScheduleBtn() {
       const btn = document.getElementById("btn-schedule");
       if (autoWaitingEnabled) {
-        btn.textContent = "🟢 AUTO XÁC NHẬN ĐƠN: ĐANG BẬT (BẤM ĐỂ TẮT)";
-        btn.className = "btn green";
+        btn.innerHTML = '<span class="btn-main">🟢 AUTO XÁC NHẬN ĐƠN</span><span class="btn-sub">ĐANG BẬT (Bấm để tắt)</span>';
+        btn.className = "btn btn-stack green";
       } else {
-        btn.textContent = "🔴 AUTO XÁC NHẬN ĐƠN: ĐANG TẮT (BẤM ĐỂ BẬT)";
-        btn.className = "btn amber";
+        btn.innerHTML = '<span class="btn-main">🔴 AUTO XÁC NHẬN ĐƠN</span><span class="btn-sub">ĐANG TẮT (Bấm để bật)</span>';
+        btn.className = "btn btn-stack amber";
       }
+    }
+
+    function formatVnTime(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour12: false,
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function simplifyFailureMessage(rawMsg) {
+      const msg = String(rawMsg || "").replace(/^❌s*Dừng:s*/i, "").trim();
+      if (!msg) return "Hệ thống gặp sự cố khi thao tác trên WMS.";
+      const lower = msg.toLowerCase();
+      if (lower.includes("timeout") || lower.includes("exceeded")) {
+        return "Trang WMS phản hồi quá chậm (quá thời gian chờ). Hãy thử chạy lại.";
+      }
+      if (lower.includes("đăng nhập") || lower.includes("login")) {
+        return "Không đăng nhập được WMS (kiểm tra tài khoản/mật khẩu).";
+      }
+      if (lower.includes("target closed") || lower.includes("browser") || lower.includes("crashed")) {
+        return "Trình duyệt đám mây bị đóng đột ngột. Hãy thử chạy lại.";
+      }
+      if (lower.includes("dừng") || lower.includes("stop")) {
+        return "Đã dừng theo yêu cầu.";
+      }
+      return msg.length > 110 ? msg.slice(0, 107) + "..." : msg;
     }
 
     async function refreshStatus() {
@@ -503,6 +548,8 @@
 
         if (latestRun) {
           const isRunning = latestRun.status === "in_progress" || latestRun.status === "queued" || latestRun.status === "waiting";
+          const hasMatchingLive = !!(liveData && String(liveData.runId) === String(latestRun.id));
+          const runTimeStr = formatVnTime(latestRun.updated_at || latestRun.created_at);
           activeRunId = isRunning ? latestRun.id : null;
           cancelBtn.style.display = isRunning ? "flex" : "none";
 
@@ -512,31 +559,45 @@
           if (isRunning) {
             headlineEl.textContent = `⏳ Đang chạy lượt #${latestRun.run_number} trên đám mây...`;
             headlineEl.style.color = "var(--amber)";
-            if (liveData && String(liveData.runId) === String(latestRun.id)) {
+            if (hasMatchingLive) {
               detailEl.textContent = liveData.message || "Đang xử lý đơn trên WMS...";
             } else {
               detailEl.textContent = "Đang khởi tạo máy ảo và mở trình duyệt đăng nhập WMS (khoảng 30-45 giây)...";
             }
           } else {
-            const ok = latestRun.conclusion === "success";
-            headlineEl.textContent = ok
-              ? `✅ Lượt chạy #${latestRun.run_number} hoàn tất thành công!`
-              : `⚠️ Lượt chạy #${latestRun.run_number} kết thúc (${latestRun.conclusion || latestRun.status})`;
-            headlineEl.style.color = ok ? "var(--green)" : "var(--red)";
-            if (liveData) {
-              detailEl.textContent = `${liveData.message} (Lúc: ${liveData.updatedAt || ""})`;
+            const c = latestRun.conclusion;
+            if (c === "success") {
+              headlineEl.textContent = `✅ Lượt #${latestRun.run_number} hoàn tất thành công`;
+              headlineEl.style.color = "var(--green)";
+              const msg = hasMatchingLive && liveData.message ? liveData.message : "Hoàn tất xử lý.";
+              detailEl.textContent = runTimeStr ? `${msg} · Lúc ${runTimeStr}` : msg;
+            } else if (c === "cancelled") {
+              headlineEl.textContent = `⏹️ Lượt #${latestRun.run_number} đã dừng`;
+              headlineEl.style.color = "var(--amber)";
+              detailEl.textContent = `Đã hủy theo yêu cầu${runTimeStr ? " · Lúc " + runTimeStr : ""}`;
+            } else if (c === "timed_out") {
+              headlineEl.textContent = `⏱️ Lượt #${latestRun.run_number} quá thời gian`;
+              headlineEl.style.color = "var(--red)";
+              detailEl.textContent = `Phiên chạy vượt giới hạn thời gian${runTimeStr ? " · Lúc " + runTimeStr : ""}`;
             } else {
-              detailEl.textContent = "Sẵn sàng nhận lệnh mới.";
+              headlineEl.textContent = `❌ Lượt #${latestRun.run_number} gặp lỗi, chưa hoàn tất`;
+              headlineEl.style.color = "var(--red)";
+              const reason = hasMatchingLive
+                ? simplifyFailureMessage(liveData.message)
+                : "Lỗi trước khi mở WMS (thử chạy lại).";
+              detailEl.textContent = runTimeStr ? `${reason} · Lúc ${runTimeStr}` : reason;
             }
           }
 
-          if (liveData && Array.isArray(liveData.recentLogs) && liveData.recentLogs.length > 0) {
+          if (hasMatchingLive && Array.isArray(liveData.recentLogs) && liveData.recentLogs.length > 0) {
             logBox.style.display = "block";
             logBox.textContent = liveData.recentLogs.join("\n");
             logBox.scrollTop = logBox.scrollHeight;
+          } else {
+            logBox.style.display = "none";
           }
         }
-        document.getElementById("last-sync").textContent = "Cập nhật: " + new Date().toLocaleTimeString("vi-VN");
+        document.getElementById("last-sync").textContent = "Cập nhật: " + new Date().toLocaleTimeString("vi-VN", { hour12: false });
       } catch (e) {
         console.warn("Lỗi đồng bộ:", e);
       }
