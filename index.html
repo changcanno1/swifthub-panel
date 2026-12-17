@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SwiftHub Cloud V22.29 · Bảng Điều Khiển Tự Động Hóa</title>
+  <title>SwiftHub Cloud V22.30 · Bảng Điều Khiển Tự Động Hóa</title>
   <style>
     :root {
       --bg: #050506;
-      --surface: rgba(16, 17, 19, 0.92);
+      --surface: #101113;
       --surface-2: #1B1C1F;
       --border: rgba(255, 255, 255, 0.1);
       --border-strong: #34363A;
@@ -43,8 +43,6 @@
       width: 100%;
       max-width: 456px;
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
@@ -139,7 +137,8 @@
       font-size: 14.5px;
       letter-spacing: -0.01em;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, opacity 0.12s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -246,17 +245,19 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       font-weight: 600;
       font-size: 13.5px;
       color: var(--text-soft);
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
     }
-    .seller-grid label:has(input:checked) {
+    .seller-grid label.is-checked {
       background: rgba(200, 245, 0, 0.10);
       border-color: rgba(200, 245, 0, 0.42);
       color: var(--text);
     }
-    #seller-list.exclude-mode .seller-grid label:has(input:checked) {
+    #seller-list.exclude-mode .seller-grid label.is-checked {
       background: rgba(255, 90, 84, 0.14);
       border-color: rgba(255, 90, 84, 0.55);
       color: #ffd4d2;
@@ -275,7 +276,6 @@
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
     .seller-cb:checked {
       background: var(--accent);
@@ -375,7 +375,7 @@
         <span class="title">SwiftHub <b>Cloud</b></span>
       </div>
       <div class="header-badges">
-        <span class="version-pill">V22.29</span>
+        <span class="version-pill">V22.30</span>
         <span class="badge">🔒 Nội bộ</span>
       </div>
     </div>
@@ -398,7 +398,7 @@
         <span class="title">SwiftHub <b>Cloud</b></span>
       </div>
       <div class="header-badges">
-        <span class="version-pill">V22.29</span>
+        <span class="version-pill">V22.30</span>
         <span id="cloud-badge" class="badge">☁️ GitHub</span>
       </div>
     </div>
@@ -454,13 +454,15 @@
   </div>
 
   <script>
-    const ENCRYPTED_TOKEN = {"salt":"ri7m8z0F31KxKomj85c0MA==","iv":"rhu2G6vke5MbMZv6","data":"DqRn57h5Qmaf/xkwcIlhFvFMlxfcjCwWYNU7rSqrf6C8YBHTnD7aJkrbDgLe5sqwzrfxDu6OH20="};
+    const ENCRYPTED_TOKEN = {"salt":"3HBoL1Zi8L0NdoXsOkbqBA==","iv":"sA9tCiR4qRaypcLm","data":"U4txefUA7DzrbVlXKaCRn2RNDPvWOKGcnRVHilHGGPVjVxN+uN/o+d+vbo7kGpytEp6/M9BwJxs="};
     const OWNER = "changcanno1";
     const REPO = "swifthub-wms-automation";
     const STORAGE_KEY = "swifthub_cloud_pin_v1";
 
     let ghToken = "";
     let autoWaitingEnabled = true;
+    let lastRenderedSchedule = null;
+    let lastRenderedLogs = "";
     let activeRunId = null;
     let pollTimer = null;
 
@@ -523,6 +525,8 @@
     }
 
     function renderScheduleBtn() {
+      if (lastRenderedSchedule === autoWaitingEnabled) return;
+      lastRenderedSchedule = autoWaitingEnabled;
       const btn = document.getElementById("btn-schedule");
       if (autoWaitingEnabled) {
         btn.innerHTML = '<span class="btn-main">🟢 AUTO XÁC NHẬN ĐƠN</span><span class="btn-sub">ĐANG BẬT (Bấm để tắt)</span>';
@@ -635,10 +639,15 @@
           }
 
           if (hasMatchingLive && Array.isArray(liveData.recentLogs) && liveData.recentLogs.length > 0) {
+            const nextLogs = liveData.recentLogs.join("\n");
             logBox.style.display = "block";
-            logBox.textContent = liveData.recentLogs.join("\n");
-            logBox.scrollTop = logBox.scrollHeight;
-          } else {
+            if (nextLogs !== lastRenderedLogs) {
+              lastRenderedLogs = nextLogs;
+              logBox.textContent = nextLogs;
+              logBox.scrollTop = logBox.scrollHeight;
+            }
+          } else if (lastRenderedLogs !== "") {
+            lastRenderedLogs = "";
             logBox.style.display = "none";
           }
         }
@@ -695,6 +704,14 @@
       listEl.style.display = modeVal === "Tất cả các Seller" ? "none" : "block";
       listEl.classList.toggle("exclude-mode", modeVal === "Loại trừ các Sellers chọn");
     }
+
+    document.getElementById("seller-list").addEventListener("change", e => {
+      const cb = e.target;
+      if (cb && cb.classList && cb.classList.contains("seller-cb")) {
+        const lbl = cb.closest("label");
+        if (lbl) lbl.classList.toggle("is-checked", cb.checked);
+      }
+    });
 
     document.getElementById("seller-mode").addEventListener("change", syncSellerModeUi);
     syncSellerModeUi();
