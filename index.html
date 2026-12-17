@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SwiftHub Cloud V22.28 · Bảng Điều Khiển Tự Động Hóa</title>
+  <title>SwiftHub Cloud V22.29 · Bảng Điều Khiển Tự Động Hóa</title>
   <style>
     :root {
       --bg: #050506;
@@ -148,12 +148,14 @@
     }
     .btn.btn-stack {
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 3px;
       line-height: 1.3;
       padding: 12px 16px;
     }
-    .btn-main { font-size: 14.5px; font-weight: 800; }
-    .btn-sub { font-size: 12.5px; font-weight: 600; opacity: 0.92; }
+    .btn-main { display: block; width: 100%; text-align: center; font-size: 14.5px; font-weight: 800; }
+    .btn-sub { display: block; width: 100%; text-align: center; font-size: 12.5px; font-weight: 600; opacity: 0.92; }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn:active:not(:disabled) { transform: scale(0.985); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -254,10 +256,53 @@
       border-color: rgba(200, 245, 0, 0.42);
       color: var(--text);
     }
-    .seller-grid input[type="checkbox"], #pin-remember {
+    #seller-list.exclude-mode .seller-grid label:has(input:checked) {
+      background: rgba(255, 90, 84, 0.14);
+      border-color: rgba(255, 90, 84, 0.55);
+      color: #ffd4d2;
+    }
+    .seller-cb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: #0D0E10;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .seller-cb:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .seller-cb:checked::after {
+      content: "✓";
+      color: var(--accent-contrast);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #seller-list.exclude-mode .seller-cb:checked {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    #seller-list.exclude-mode .seller-cb:checked::after {
+      content: "✕";
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #pin-remember {
       accent-color: var(--accent);
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       cursor: pointer;
     }
     .hint-text {
@@ -330,7 +375,7 @@
         <span class="title">SwiftHub <b>Cloud</b></span>
       </div>
       <div class="header-badges">
-        <span class="version-pill">V22.28</span>
+        <span class="version-pill">V22.29</span>
         <span class="badge">🔒 Nội bộ</span>
       </div>
     </div>
@@ -353,7 +398,7 @@
         <span class="title">SwiftHub <b>Cloud</b></span>
       </div>
       <div class="header-badges">
-        <span class="version-pill">V22.28</span>
+        <span class="version-pill">V22.29</span>
         <span id="cloud-badge" class="badge">☁️ GitHub</span>
       </div>
     </div>
@@ -409,7 +454,7 @@
   </div>
 
   <script>
-    const ENCRYPTED_TOKEN = {"salt":"dCaNBCFh3cejKSfR6gZr6A==","iv":"/N3BMx2uKNRo/NmY","data":"5vtJUDnQ+iniwDsFD8Bp2q1zK4H7Yxii8+vDj6sLJSTHrmPvq4kpWdVBArjsF1MhNYVIgWRc/uU="};
+    const ENCRYPTED_TOKEN = {"salt":"ri7m8z0F31KxKomj85c0MA==","iv":"rhu2G6vke5MbMZv6","data":"DqRn57h5Qmaf/xkwcIlhFvFMlxfcjCwWYNU7rSqrf6C8YBHTnD7aJkrbDgLe5sqwzrfxDu6OH20="};
     const OWNER = "changcanno1";
     const REPO = "swifthub-wms-automation";
     const STORAGE_KEY = "swifthub_cloud_pin_v1";
@@ -644,10 +689,15 @@
       setTimeout(refreshStatus, 3500);
     }
 
-    document.getElementById("seller-mode").addEventListener("change", e => {
-      document.getElementById("seller-list").style.display =
-        e.target.value === "Tất cả các Seller" ? "none" : "block";
-    });
+    function syncSellerModeUi() {
+      const modeVal = document.getElementById("seller-mode").value;
+      const listEl = document.getElementById("seller-list");
+      listEl.style.display = modeVal === "Tất cả các Seller" ? "none" : "block";
+      listEl.classList.toggle("exclude-mode", modeVal === "Loại trừ các Sellers chọn");
+    }
+
+    document.getElementById("seller-mode").addEventListener("change", syncSellerModeUi);
+    syncSellerModeUi();
 
     document.getElementById("btn-schedule").addEventListener("click", async () => {
       const targetLabel = autoWaitingEnabled ? "Tắt Auto xác nhận đơn" : "Bật Auto xác nhận đơn";
