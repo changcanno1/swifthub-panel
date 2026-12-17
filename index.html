@@ -2,191 +2,348 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwiftHub Cloud V22.26 · Bảng Điều Khiển Tự Động Hóa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SwiftHub Cloud V22.27 · Bảng Điều Khiển Tự Động Hóa</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #050506;
+      --surface: rgba(16, 17, 19, 0.92);
+      --surface-2: #1B1C1F;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: #34363A;
+      --accent: #C8F500;
+      --accent-contrast: #0B0D08;
+      --text: #F5F5F7;
+      --text-soft: #D1D1D6;
+      --muted: #A7A8AD;
+      --green: #30d158;
+      --red: #FF5A54;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #172033;
+      background:
+        radial-gradient(620px 380px at 15% -10%, rgba(200, 245, 0, 0.10), transparent 65%),
+        radial-gradient(560px 380px at 90% 110%, rgba(48, 209, 88, 0.08), transparent 65%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      letter-spacing: -0.012em;
+      color: var(--text);
       padding: 16px;
+      -webkit-font-smoothing: antialiased;
     }
     .card {
       width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border: 2px solid #2563eb;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      max-width: 456px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1d4ed8;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    .badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #dbeafe;
-      color: #1e40af;
-      font-weight: 600;
-    }
-    .notice {
-      padding: 9px 10px;
-      background: #fff7ed;
-      color: #9a3412;
-      border: 1px solid #fed7aa;
-      border-radius: 7px;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-    .btn {
-      width: 100%;
-      padding: 11px 12px;
-      margin: 4px 0;
-      border: 0;
-      border-radius: 8px;
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: opacity 0.15s, transform 0.08s;
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-contrast);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(200, 245, 0, 0.28);
     }
-    .btn:hover:not(:disabled) { opacity: 0.93; }
-    .btn:active:not(:disabled) { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn.blue { background: #2563eb; }
-    .btn.indigo { background: #4f46e5; }
-    .btn.amber { background: #ea580c; }
-    .btn.green { background: #16a34a; }
-    .btn.slate { background: #475569; }
-    .btn.stop { background: #b91c1c; }
+    .title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .title b { color: var(--accent); font-weight: 900; }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .version-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(200, 245, 0, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(200, 245, 0, 0.35);
+      letter-spacing: 0.02em;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .notice {
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .notice b { color: var(--text); }
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 5px 0;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.lime {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(200, 245, 0, 0.22);
+    }
+    .btn.lime:hover:not(:disabled) { background: #d4ff1a; }
+    .btn.blue {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text);
+    }
+    .btn.blue:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(200, 245, 0, 0.45);
+    }
+    .btn.green {
+      background: rgba(48, 209, 88, 0.14);
+      border-color: rgba(48, 209, 88, 0.4);
+      color: var(--green);
+    }
+    .btn.amber {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: var(--amber);
+    }
+    .btn.slate {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+    .btn.stop {
+      background: rgba(255, 90, 84, 0.14);
+      border-color: rgba(255, 90, 84, 0.45);
+      color: var(--red);
+    }
     hr {
       border: 0;
-      border-top: 1px solid #dbe3ee;
-      margin: 12px 0;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
     }
     .box {
-      border: 1px solid #cbd5e1;
-      padding: 10px;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 14px;
       font-size: 12px;
-      background: #f8fafc;
-      margin-bottom: 8px;
+      background: var(--surface-2);
+      margin-bottom: 10px;
+    }
+    .box-label {
+      display: block;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 2px;
     }
     select, input[type="text"], input[type="password"] {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
       font-size: 13px;
       margin-top: 6px;
-      background: #fff;
+      background: #0D0E10;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    select:focus, input[type="text"]:focus, input[type="password"]:focus {
+      border-color: var(--accent);
     }
     .seller-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 6px 2px;
+      gap: 7px;
+      margin-top: 10px;
     }
     .seller-grid label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
       font-weight: 600;
-      color: #334155;
+      font-size: 12px;
+      color: var(--text-soft);
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .seller-grid label:has(input:checked) {
+      background: rgba(200, 245, 0, 0.10);
+      border-color: rgba(200, 245, 0, 0.42);
+      color: var(--text);
+    }
+    .seller-grid input[type="checkbox"], #pin-remember {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
     }
     .status-box {
-      margin-top: 10px;
-      padding: 10px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      margin-top: 12px;
+      padding: 12px;
+      background: #0B0C0E;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       font-size: 12px;
-      color: #1e293b;
+      color: var(--text-soft);
     }
     .status-headline {
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text);
       margin-bottom: 4px;
     }
     .log-list {
-      margin-top: 6px;
-      max-height: 135px;
+      margin-top: 8px;
+      max-height: 145px;
       overflow-y: auto;
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 8px;
-      border-radius: 6px;
-      font-family: Consolas, Monaco, monospace;
+      background: #050506;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #D1D1D6;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
-      line-height: 1.45;
+      line-height: 1.5;
       white-space: pre-wrap;
     }
+    .log-list::-webkit-scrollbar { width: 7px; }
+    .log-list::-webkit-scrollbar-track { background: #08090B; }
+    .log-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.24); border-radius: 999px; }
     .footer-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
       font-size: 11px;
-      color: #64748b;
+      color: var(--muted);
     }
     .link-btn {
       background: none;
       border: none;
-      color: #2563eb;
+      color: var(--accent);
       cursor: pointer;
       padding: 0;
-      font-size: 11px;
-      text-decoration: underline;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
     }
+    .link-btn:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <!-- MÀN HÌNH NHẬP MÃ PIN -->
   <div id="pin-screen" class="card">
     <div class="header">
-      <span class="title">🔒 SwiftHub Cloud V22.26</span>
-      <span class="badge">Bảo mật nội bộ</span>
+      <div class="brand">
+        <div class="brand-mark">⚡</div>
+        <span class="title">SwiftHub <b>Cloud</b></span>
+      </div>
+      <div class="header-badges">
+        <span class="version-pill">V22.27</span>
+        <span class="badge">🔒 Nội bộ</span>
+      </div>
     </div>
-    <p style="font-size:13px;color:#334155;margin:6px 0 12px;">
+    <p style="font-size:13px;color:var(--text-soft);margin:4px 0 12px;">
       Nhập mã PIN nội bộ để mở Bảng Điều Khiển SwiftHub WMS (chạy tự động 100% trên đám mây, không cần mở máy):
     </p>
     <input type="password" id="pin-input" placeholder="Nhập mã PIN..." autocomplete="off" />
-    <label style="display:flex;align-items:center;gap:6px;margin:10px 0;font-size:12px;color:#475569;cursor:pointer;">
+    <label style="display:flex;align-items:center;gap:7px;margin:11px 0 12px;font-size:12px;color:var(--muted);cursor:pointer;">
       <input type="checkbox" id="pin-remember" checked /> Ghi nhớ mã PIN trên thiết bị này
     </label>
-    <button id="pin-submit" class="btn blue">MỞ BẢNG ĐIỀU KHIỂN</button>
-    <div id="pin-error" style="color:#dc2626;font-size:12px;margin-top:8px;display:none;"></div>
+    <button id="pin-submit" class="btn lime">MỞ BẢNG ĐIỀU KHIỂN</button>
+    <div id="pin-error" style="color:var(--red);font-size:12px;margin-top:8px;display:none;"></div>
   </div>
 
-  <!-- BẢNG ĐIỀU KHIỂN CHÍNH (GIỐNG TAMPERMONKEY V22.26) -->
+  <!-- BẢNG ĐIỀU KHIỂN CHÍNH -->
   <div id="main-panel" class="card" style="display:none;">
     <div class="header">
-      <span class="title">SwiftHub · Cloud V22.26</span>
-      <span id="cloud-badge" class="badge">☁️ Đám mây GitHub</span>
+      <div class="brand">
+        <div class="brand-mark">⚡</div>
+        <span class="title">SwiftHub <b>Cloud</b></span>
+      </div>
+      <div class="header-badges">
+        <span class="version-pill">V22.27</span>
+        <span id="cloud-badge" class="badge">☁️ GitHub</span>
+      </div>
     </div>
 
     <div class="notice">
@@ -199,7 +356,7 @@
     <hr />
 
     <div class="box">
-      <b style="color:#334155;">Tùy chọn Seller (Part 2: Chia đơn 1 Line):</b>
+      <span class="box-label">Tùy chọn Seller (Part 2 · Chia đơn 1 Line)</span>
       <select id="seller-mode">
         <option value="Tất cả các Seller">1. Tất cả các Seller</option>
         <option value="Chạy các Sellers chọn">2. Chạy các Sellers chọn</option>
@@ -220,16 +377,16 @@
       </div>
     </div>
 
-    <button id="btn-p2" class="btn blue">PART 2 · CHIA ĐƠN 1 LINE</button>
+    <button id="btn-p2" class="btn lime">PART 2 · CHIA ĐƠN 1 LINE</button>
     <button id="btn-cancel" class="btn stop" style="display:none;">🛑 DỪNG LƯỢT ĐANG CHẠY TRÊN ĐÁM MÂY</button>
 
-    <div style="font-size:11px;color:#475569;margin-top:6px;">
+    <div class="hint-text">
       VIFON: Chỉ chia các mã có số đơn &gt;= 5 (ưu tiên mã Lẻ _LE01 trước mã Thùng). Trong cùng 1 SKU có nhiều QTY GROUP: chạy từ nhóm ít đơn -&gt; nhiều đơn.
     </div>
 
     <div class="status-box">
       <div id="status-headline" class="status-headline">Trạng thái: Sẵn sàng hoạt động.</div>
-      <div id="status-detail" style="color:#334155;">Đang đồng bộ trạng thái từ máy chủ...</div>
+      <div id="status-detail" style="color:var(--muted);">Đang đồng bộ trạng thái từ máy chủ...</div>
       <div id="log-box" class="log-list" style="display:none;"></div>
     </div>
 
@@ -240,7 +397,7 @@
   </div>
 
   <script>
-    const ENCRYPTED_TOKEN = {"salt":"nt/ytLEH4+SGJUvch3liZw==","iv":"vrlpg2L9pFM6kV+W","data":"Gq3rlHjf5JvwAoA2AyVTRjnJjRbSgPK1o+GB66m7PBNligt3KL4Cnw4wAkgT6ApGl5mPhw+PI+Y="};
+    const ENCRYPTED_TOKEN = {"salt":"2fZLUuUuNJIRC4N7jlAabw==","iv":"uamyngk70hQPzMsS","data":"6W3zgic8ZQGxxyBJ2O7T8EgE0qAVfSW5y7L+Imt6atQ22vdrOApHZzEVfQUxaMxFjXn6RLAqPb0="};
     const OWNER = "changcanno1";
     const REPO = "swifthub-wms-automation";
     const STORAGE_KEY = "swifthub_cloud_pin_v1";
@@ -354,7 +511,7 @@
 
           if (isRunning) {
             headlineEl.textContent = `⏳ Đang chạy lượt #${latestRun.run_number} trên đám mây...`;
-            headlineEl.style.color = "#d97706";
+            headlineEl.style.color = "var(--amber)";
             if (liveData && String(liveData.runId) === String(latestRun.id)) {
               detailEl.textContent = liveData.message || "Đang xử lý đơn trên WMS...";
             } else {
@@ -365,7 +522,7 @@
             headlineEl.textContent = ok
               ? `✅ Lượt chạy #${latestRun.run_number} hoàn tất thành công!`
               : `⚠️ Lượt chạy #${latestRun.run_number} kết thúc (${latestRun.conclusion || latestRun.status})`;
-            headlineEl.style.color = ok ? "#15803d" : "#b91c1c";
+            headlineEl.style.color = ok ? "var(--green)" : "var(--red)";
             if (liveData) {
               detailEl.textContent = `${liveData.message} (Lúc: ${liveData.updatedAt || ""})`;
             } else {
@@ -394,7 +551,7 @@
       const extra = document.getElementById("seller-extra").value.trim();
 
       document.getElementById("status-headline").textContent = `🚀 Đang gửi lệnh "${runModeLabel}" lên đám mây...`;
-      document.getElementById("status-headline").style.color = "#2563eb";
+      document.getElementById("status-headline").style.color = "var(--accent)";
       document.getElementById("status-detail").textContent = "Vui lòng đợi khoảng 3-5 giây để máy chủ tiếp nhận...";
 
       const inputs = {
